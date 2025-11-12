@@ -1,0 +1,680 @@
+import React, { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { 
+  Sparkles, 
+  Clock, 
+  BookOpen, 
+  Zap, 
+  CheckCircle2, 
+  Shield, 
+  Users, 
+  Star,
+  ChevronRight,
+  X,
+  Brain,
+  FileText,
+  Image as ImageIcon,
+  Gamepad2,
+  Gift,
+  Award,
+  Infinity,
+  RefreshCw,
+  ShieldCheck,
+  ChevronDown,
+  Play,
+  Lock,
+  TrendingUp,
+  Menu
+} from 'lucide-react';
+
+export default function GuiaIA() {
+  const [expandedFaq, setExpandedFaq] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleFaq = (index) => {
+    setExpandedFaq(expandedFaq === index ? null : index);
+  };
+
+  const faqItems = [
+    {
+      question: "Preciso saber usar IA?",
+      answer: "Não! O guia foi criado para iniciantes. Você aprenderá do zero, com explicações simples e passo a passo."
+    },
+    {
+      question: "O guia é voltado só para professores?",
+      answer: "Não! Pais que educam em casa, tutores e qualquer pessoa que precise criar atividades educativas pode usar."
+    },
+    {
+      question: "A IA vem inclusa mesmo?",
+      answer: "Sim! Você terá acesso direto à IA treinada especialmente para educação, sem custos adicionais."
+    },
+    {
+      question: "Posso aplicar com meus alunos?",
+      answer: "Sim! Todas as atividades são prontas para impressão e aplicação imediata em sala de aula ou em casa."
+    },
+    {
+      question: "O material segue a BNCC?",
+      answer: "Sim! Todas as atividades são alinhadas às competências da Base Nacional Comum Curricular."
+    },
+    {
+      question: "Por quanto tempo tenho acesso?",
+      answer: "Acesso vitalício! Use para sempre, com quantos alunos ou filhos precisar."
+    },
+    {
+      question: "E se eu não gostar?",
+      answer: "Você tem 7 dias de garantia total. Se não gostar, devolvemos 100% do valor sem perguntas."
+    }
+  ];
+
+  const modulos = [
+    {
+      title: "Módulo 1: Fundamentos da IA e Criação de Prompts",
+      icon: Brain
+    },
+    {
+      title: "Módulo 2: Criando Atividades Alinhadas à BNCC",
+      icon: BookOpen
+    },
+    {
+      title: "Módulo 3: IA Aplicada à Educação Infantil e Fundamental",
+      icon: Users
+    },
+    {
+      title: "Módulo 4: Criação de Imagens Educativas e Ilustrações",
+      icon: ImageIcon
+    },
+    {
+      title: "Módulo 5: Geração de Provas, Jogos e Atividades Dinâmicas",
+      icon: Gamepad2
+    },
+    {
+      title: "Bônus: Acesso à IA Treinada + 10 Prompts Prontos + 50 Ideias Extras",
+      icon: Gift
+    }
+  ];
+
+  const features = [
+    "Tutorial prático: como usar IA para gerar atividades alinhadas à BNCC",
+    "+10 prompts exclusivos para transformar conteúdos em: provas, jogos, peças e atividades",
+    "Acesso à IA treinada especialmente para educação",
+    "+50 ideias prontas de temas e atividades",
+    "Modelos prontos para imprimir e aplicar",
+    "Plataforma online com todo o conteúdo organizado"
+  ];
+
+  const diferenciais = [
+    {
+      icon: Brain,
+      title: "IA Especializada",
+      description: "Já treinada para criar conteúdos educacionais."
+    },
+    {
+      icon: BookOpen,
+      title: "Guia Prático",
+      description: "Explicações simples, aplicáveis em qualquer nível."
+    },
+    {
+      icon: Award,
+      title: "BNCC Alinhada",
+      description: "Todas as atividades seguem as competências da BNCC."
+    },
+    {
+      icon: RefreshCw,
+      title: "Atualizações Constantes",
+      description: "Novos prompts e ideias adicionados periodicamente."
+    },
+    {
+      icon: Infinity,
+      title: "Acesso Vitalício",
+      description: "Use para sempre, com alunos ou filhos."
+    }
+  ];
+
+  const dores = [
+    "Falta de tempo para planejar aulas e tarefas",
+    "Dificuldade para alinhar conteúdos à BNCC",
+    "Cansaço em buscar ideias na internet",
+    "Pouco domínio de IA ou ferramentas digitais",
+    "Falta de modelos práticos e prontos"
+  ];
+
+  const beneficios = [
+    "Guia completo e prático",
+    "IA treinada para educação já inclusa",
+    "10 prompts prontos para transformar qualquer conteúdo",
+    "Acesso a plataforma com materiais e ideias",
+    "Ideal para professores e pais"
+  ];
+
+  const depoimentos = [
+    {
+      text: "Criei em minutos uma atividade completa sobre animais vertebrados! Economizei horas de trabalho.",
+      author: "Professora Maria Silva"
+    },
+    {
+      text: "Sou mãe e nunca pensei que conseguiria criar atividades tão criativas. A IA facilitou tudo!",
+      author: "Paula Santos"
+    },
+    {
+      text: "Uso o guia nas formações de professores, é uma revolução na educação.",
+      author: "Coordenador João Oliveira"
+    }
+  ];
+
+  const ofertaBeneficios = [
+    "Guia Completo de Criação com IA",
+    "+10 Prompts Exclusivos",
+    "Acesso à IA Educacional",
+    "+50 Ideias de Atividades",
+    "Plataforma Online",
+    "Atualizações Gratuitas"
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#010314] text-white font-['Inter',sans-serif] overflow-x-hidden">
+      {/* Menu Hambúrguer Mobile */}
+      <div className="fixed top-4 right-4 z-50 md:hidden">
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="w-12 h-12 bg-[#00B2FF]/20 backdrop-blur-md border border-[#00B2FF]/50 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,178,255,0.4)]"
+        >
+          <Menu className="w-6 h-6 text-[#00B2FF]" />
+        </button>
+      </div>
+
+      {/* Menu Mobile */}
+      {menuOpen && (
+        <div className="fixed inset-0 bg-[#010314]/95 backdrop-blur-lg z-40 md:hidden">
+          <div className="flex flex-col items-center justify-center h-full gap-6 p-6">
+            <a href="#oferta" onClick={() => setMenuOpen(false)} className="text-2xl font-bold text-white hover:text-[#00B2FF] transition-colors">
+              Ver Oferta
+            </a>
+            <a href="#conteudo" onClick={() => setMenuOpen(false)} className="text-2xl font-bold text-white hover:text-[#00B2FF] transition-colors">
+              Conteúdo
+            </a>
+            <a href="#depoimentos" onClick={() => setMenuOpen(false)} className="text-2xl font-bold text-white hover:text-[#00B2FF] transition-colors">
+              Depoimentos
+            </a>
+            <a href="#faq" onClick={() => setMenuOpen(false)} className="text-2xl font-bold text-white hover:text-[#00B2FF] transition-colors">
+              FAQ
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Decorative background elements */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#00B2FF] rounded-full opacity-10 blur-[120px]"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#FF005C] rounded-full opacity-10 blur-[120px]"></div>
+      </div>
+
+      {/* SEÇÃO 1: TOPO / HEADLINE */}
+      <section className="relative pt-6 md:pt-8 pb-12 md:pb-20 px-4">
+        <div className="max-w-6xl mx-auto">
+          {/* Prova Social */}
+          <div className="flex justify-center mb-6 md:mb-8">
+            <Badge className="bg-[#00B2FF]/20 text-[#00B2FF] border border-[#00B2FF] px-3 md:px-6 py-1 md:py-2 text-xs md:text-sm font-medium rounded-full shadow-[0_0_20px_rgba(0,178,255,0.5)]">
+              <Users className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" />
+              Mais de 500 educadores já estão criando com IA!
+            </Badge>
+          </div>
+
+          {/* Título Principal */}
+          <h1 className="text-2xl md:text-5xl lg:text-6xl font-black text-center mb-4 md:mb-6 tracking-tight leading-tight px-2">
+            Crie Atividades Educativas{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B2FF] to-[#00D4FF] drop-shadow-[0_0_30px_rgba(0,178,255,0.8)]">
+              Incríveis
+            </span>{' '}
+            Usando Inteligência Artificial
+          </h1>
+
+          {/* Imagem Principal */}
+          <div className="relative max-w-3xl mx-auto mb-6 md:mb-8">
+            <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border-2 border-[#00B2FF]/30 shadow-[0_0_50px_rgba(0,178,255,0.3)]">
+              <div className="aspect-video bg-gradient-to-br from-[#00B2FF]/20 to-[#FF005C]/20 flex items-center justify-center">
+                <Sparkles className="w-16 md:w-32 h-16 md:h-32 text-[#00B2FF]" />
+              </div>
+              <div className="absolute top-2 md:top-4 right-2 md:right-4 bg-[#FF005C] text-white px-2 md:px-6 py-1 md:py-2 rounded-full text-xs md:text-base font-bold shadow-[0_0_20px_rgba(255,0,92,0.8)]">
+                +10 Prompts Exclusivos
+              </div>
+            </div>
+          </div>
+
+          {/* Subtítulo */}
+          <p className="text-sm md:text-xl lg:text-2xl text-center text-gray-300 mb-6 md:mb-8 max-w-3xl mx-auto px-4">
+            Aprenda passo a passo a usar IA para criar atividades, provas, jogos e materiais da BNCC — mesmo sem experiência!
+          </p>
+
+          {/* Benefícios Checklist */}
+          <div className="max-w-2xl mx-auto mb-6 md:mb-10 space-y-2 md:space-y-3 px-4">
+            {beneficios.map((beneficio, index) => (
+              <div key={index} className="flex items-center gap-2 md:gap-3">
+                <CheckCircle2 className="w-4 md:w-6 h-4 md:h-6 text-[#00B2FF] flex-shrink-0" />
+                <span className="text-xs md:text-lg text-gray-200">{beneficio}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA Principal - Estilo Metalizado com Glassmorphism */}
+          <div className="flex justify-center mb-6 md:mb-8 px-4">
+            <Button className="relative w-full md:w-auto bg-gradient-to-br from-[#00B2FF] via-[#0099DD] to-[#0088CC] hover:from-[#00D4FF] hover:via-[#00B2FF] hover:to-[#0099DD] text-white font-bold text-xs md:text-lg px-4 md:px-12 py-3 md:py-7 rounded-full border-2 border-[#00D4FF]/50 shadow-[0_0_40px_rgba(0,178,255,0.6),inset_0_2px_10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_rgba(0,178,255,0.8),inset_0_2px_15px_rgba(255,255,255,0.4)] transition-all duration-300 transform hover:scale-105 backdrop-blur-sm overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent opacity-50"></div>
+              <span className="relative z-10 flex items-center justify-center">
+                QUERO APRENDER A CRIAR ATIVIDADES COM IA
+                <ChevronRight className="ml-1 md:ml-2 w-4 md:w-6 h-4 md:h-6 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Button>
+          </div>
+
+          {/* Ícones de Confiança */}
+          <div className="flex flex-wrap justify-center gap-3 md:gap-6 text-xs md:text-sm text-gray-400 px-4">
+            <div className="flex items-center gap-1 md:gap-2">
+              <Lock className="w-3 md:w-4 h-3 md:h-4 text-[#00B2FF]" />
+              Compra Segura
+            </div>
+            <div className="flex items-center gap-1 md:gap-2">
+              <Zap className="w-3 md:w-4 h-3 md:h-4 text-[#00B2FF]" />
+              Acesso Imediato
+            </div>
+            <div className="flex items-center gap-1 md:gap-2">
+              <Shield className="w-3 md:w-4 h-3 md:h-4 text-[#00B2FF]" />
+              7 Dias de Garantia
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO 2: APRESENTAÇÃO DO PROBLEMA */}
+      <section className="relative py-10 md:py-20 px-4 bg-black/30">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-xl md:text-4xl lg:text-5xl font-bold text-center mb-6 md:mb-12 px-2">
+            Você também sente que criar atividades educativas{' '}
+            <span className="text-[#FF005C]">leva tempo demais?</span>
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-3 md:gap-6 mb-6 md:mb-10">
+            {dores.map((dor, index) => (
+              <div key={index} className="flex items-start gap-2 md:gap-4 p-3 md:p-6 rounded-xl md:rounded-2xl bg-gradient-to-br from-red-500/10 to-transparent border border-red-500/20">
+                <X className="w-4 md:w-6 h-4 md:h-6 text-[#FF005C] flex-shrink-0 mt-0.5 md:mt-1" />
+                <p className="text-xs md:text-lg text-gray-200">{dor}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-sm md:text-xl text-center text-[#00B2FF] font-semibold px-4">
+            Este guia foi criado para resolver tudo isso — de forma simples e prática.
+          </p>
+        </div>
+      </section>
+
+      {/* SEÇÃO 3: APRESENTAÇÃO DA SOLUÇÃO */}
+      <section className="relative py-10 md:py-20 px-4">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-xl md:text-4xl lg:text-5xl font-bold text-center mb-3 md:mb-4 px-2">
+            O Guia Completo de{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B2FF] to-[#00D4FF]">
+              Criação de Atividades com IA
+            </span>
+          </h2>
+          
+          <p className="text-sm md:text-xl text-center text-gray-300 mb-6 md:mb-12 max-w-3xl mx-auto px-4">
+            O passo a passo definitivo para criar qualquer atividade educacional com inteligência artificial.
+          </p>
+
+          <div className="space-y-2 md:space-y-4 mb-6 md:mb-12">
+            {features.map((feature, index) => (
+              <div key={index} className="flex items-start gap-2 md:gap-4 p-3 md:p-5 rounded-xl md:rounded-2xl bg-gradient-to-r from-[#00B2FF]/10 to-transparent border border-[#00B2FF]/30 hover:border-[#00B2FF]/60 hover:shadow-[0_0_30px_rgba(0,178,255,0.3)] transition-all duration-300">
+                <Zap className="w-4 md:w-6 h-4 md:h-6 text-[#00B2FF] flex-shrink-0 mt-0.5 md:mt-1" />
+                <p className="text-xs md:text-lg text-gray-200">{feature}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex justify-center px-4">
+            <Button className="relative w-full md:w-auto bg-gradient-to-br from-[#00B2FF] via-[#0099DD] to-[#0088CC] hover:from-[#00D4FF] hover:via-[#00B2FF] hover:to-[#0099DD] text-white font-bold text-xs md:text-lg px-4 md:px-10 py-3 md:py-6 rounded-full border-2 border-[#00D4FF]/50 shadow-[0_0_40px_rgba(0,178,255,0.6),inset_0_2px_10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_rgba(0,178,255,0.8),inset_0_2px_15px_rgba(255,255,255,0.4)] transition-all duration-300 backdrop-blur-sm overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent opacity-50"></div>
+              <span className="relative z-10 flex items-center justify-center">
+                VER TUDO QUE ESTÁ INCLUSO
+                <ChevronRight className="ml-1 md:ml-2 w-4 md:w-5 h-4 md:h-5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO 4: CONTEÚDO DO PRODUTO */}
+      <section id="conteudo" className="relative py-10 md:py-20 px-4 bg-black/30">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-xl md:text-4xl lg:text-5xl font-bold text-center mb-3 md:mb-4 px-2">
+            O Que Você Vai Receber
+          </h2>
+          <p className="text-sm md:text-xl text-center text-gray-300 mb-8 md:mb-16 px-4">
+            Aprendizado prático e materiais para aplicar imediatamente.
+          </p>
+
+          {/* Timeline Vertical */}
+          <div className="relative max-w-3xl mx-auto">
+            <div className="absolute left-5 md:left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#00B2FF] via-[#00B2FF]/50 to-transparent"></div>
+            
+            <div className="space-y-4 md:space-y-8">
+              {modulos.map((modulo, index) => {
+                const Icon = modulo.icon;
+                return (
+                  <div key={index} className="relative pl-14 md:pl-20">
+                    <div className="absolute left-3 md:left-4 w-5 md:w-8 h-5 md:h-8 rounded-full bg-[#00B2FF] flex items-center justify-center shadow-[0_0_20px_rgba(0,178,255,0.8)] border-2 md:border-4 border-[#010314]">
+                      <Icon className="w-2.5 md:w-4 h-2.5 md:h-4 text-white" />
+                    </div>
+                    <Card className="p-3 md:p-6 bg-gradient-to-br from-[#00B2FF]/10 to-transparent border-[#00B2FF]/30 hover:border-[#00B2FF]/60 hover:shadow-[0_0_30px_rgba(0,178,255,0.3)] transition-all duration-300">
+                      <h3 className="text-xs md:text-xl font-bold text-white">{modulo.title}</h3>
+                    </Card>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex justify-center mt-8 md:mt-12 px-4">
+            <Button className="relative w-full md:w-auto bg-gradient-to-br from-[#00B2FF] via-[#0099DD] to-[#0088CC] hover:from-[#00D4FF] hover:via-[#00B2FF] hover:to-[#0099DD] text-white font-bold text-xs md:text-lg px-4 md:px-10 py-3 md:py-6 rounded-full border-2 border-[#00D4FF]/50 shadow-[0_0_40px_rgba(0,178,255,0.6),inset_0_2px_10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_rgba(0,178,255,0.8),inset_0_2px_15px_rgba(255,255,255,0.4)] transition-all duration-300 backdrop-blur-sm overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent opacity-50"></div>
+              <span className="relative z-10 flex items-center justify-center">
+                QUERO ACESSAR AGORA
+                <ChevronRight className="ml-1 md:ml-2 w-4 md:w-5 h-4 md:h-5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO 5: DEMONSTRAÇÃO / VÍDEO */}
+      <section className="relative py-10 md:py-20 px-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-xl md:text-4xl lg:text-5xl font-bold text-center mb-3 md:mb-4 px-2">
+            Veja Como É Fácil{' '}
+            <span className="text-[#00B2FF]">Criar Atividades com IA</span>
+          </h2>
+          <p className="text-sm md:text-xl text-center text-gray-300 mb-6 md:mb-12 px-4">
+            Você verá na prática a criação de uma atividade completa em menos de 5 minutos.
+          </p>
+
+          <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border-2 border-[#00B2FF] shadow-[0_0_60px_rgba(0,178,255,0.4)] mb-6 md:mb-8">
+            <div className="aspect-video bg-gradient-to-br from-[#00B2FF]/20 to-[#FF005C]/20 flex items-center justify-center cursor-pointer group hover:scale-105 transition-transform duration-300">
+              <div className="w-14 md:w-20 h-14 md:h-20 rounded-full bg-[#00B2FF] flex items-center justify-center shadow-[0_0_40px_rgba(0,178,255,0.8)] group-hover:shadow-[0_0_60px_rgba(0,178,255,1)] transition-all">
+                <Play className="w-7 md:w-10 h-7 md:h-10 text-white ml-1" />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-center px-4">
+            <Button className="relative w-full md:w-auto bg-gradient-to-br from-[#00B2FF] via-[#0099DD] to-[#0088CC] hover:from-[#00D4FF] hover:via-[#00B2FF] hover:to-[#0099DD] text-white font-bold text-xs md:text-lg px-4 md:px-10 py-3 md:py-6 rounded-full border-2 border-[#00D4FF]/50 shadow-[0_0_40px_rgba(0,178,255,0.6),inset_0_2px_10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_rgba(0,178,255,0.8),inset_0_2px_15px_rgba(255,255,255,0.4)] transition-all duration-300 backdrop-blur-sm overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent opacity-50"></div>
+              <span className="relative z-10 flex items-center justify-center">
+                ASSISTIR DEMONSTRAÇÃO
+                <Play className="ml-1 md:ml-2 w-4 md:w-5 h-4 md:h-5 group-hover:scale-110 transition-transform" />
+              </span>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO 6: PROVA SOCIAL */}
+      <section id="depoimentos" className="relative py-10 md:py-20 px-4 bg-black/30">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-xl md:text-4xl lg:text-5xl font-bold text-center mb-3 md:mb-4 px-2">
+            <span className="text-[#00B2FF]">+500 Educadores</span> Já Estão Criando com IA
+          </h2>
+          <p className="text-sm md:text-xl text-center text-gray-300 mb-6 md:mb-12 px-4">
+            Veja o que professores e pais estão dizendo
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-12">
+            {depoimentos.map((depoimento, index) => (
+              <Card key={index} className="p-4 md:p-6 bg-gradient-to-br from-[#00B2FF]/10 to-transparent border-[#00B2FF]/30 hover:shadow-[0_0_30px_rgba(0,178,255,0.3)] transition-all duration-300">
+                <div className="flex gap-1 mb-3 md:mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3 md:w-5 h-3 md:h-5 fill-[#00B2FF] text-[#00B2FF]" />
+                  ))}
+                </div>
+                <p className="text-xs md:text-base text-gray-200 mb-3 md:mb-4 italic">"{depoimento.text}"</p>
+                <p className="text-xs md:text-base text-[#00B2FF] font-semibold">— {depoimento.author}</p>
+              </Card>
+            ))}
+          </div>
+
+          <div className="flex justify-center px-4">
+            <Button className="relative w-full md:w-auto bg-gradient-to-br from-[#00B2FF] via-[#0099DD] to-[#0088CC] hover:from-[#00D4FF] hover:via-[#00B2FF] hover:to-[#0099DD] text-white font-bold text-xs md:text-lg px-4 md:px-10 py-3 md:py-6 rounded-full border-2 border-[#00D4FF]/50 shadow-[0_0_40px_rgba(0,178,255,0.6),inset_0_2px_10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_rgba(0,178,255,0.8),inset_0_2px_15px_rgba(255,255,255,0.4)] transition-all duration-300 backdrop-blur-sm overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent opacity-50"></div>
+              <span className="relative z-10 flex items-center justify-center text-center">
+                QUERO FAZER PARTE DESSA REVOLUÇÃO EDUCACIONAL
+                <ChevronRight className="ml-1 md:ml-2 w-4 md:w-5 h-4 md:h-5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO 7: DIFERENCIAIS */}
+      <section className="relative py-10 md:py-20 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-xl md:text-4xl lg:text-5xl font-bold text-center mb-8 md:mb-16 px-2">
+            Por Que Este Guia É{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B2FF] to-[#00D4FF]">
+              Único
+            </span>
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-4 md:gap-8">
+            {diferenciais.map((diferencial, index) => {
+              const Icon = diferencial.icon;
+              return (
+                <Card key={index} className="p-5 md:p-8 bg-gradient-to-br from-[#00B2FF]/10 to-transparent border-[#00B2FF]/30 hover:border-[#00B2FF]/60 hover:shadow-[0_0_40px_rgba(0,178,255,0.3)] transition-all duration-300 group">
+                  <div className="w-10 md:w-16 h-10 md:h-16 rounded-xl md:rounded-2xl bg-[#00B2FF]/20 flex items-center justify-center mb-4 md:mb-6 group-hover:shadow-[0_0_30px_rgba(0,178,255,0.6)] transition-all">
+                    <Icon className="w-5 md:w-8 h-5 md:h-8 text-[#00B2FF]" />
+                  </div>
+                  <h3 className="text-base md:text-2xl font-bold mb-2 md:mb-3 text-white">{diferencial.title}</h3>
+                  <p className="text-xs md:text-lg text-gray-300">{diferencial.description}</p>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO 8: SOBRE A CRIADORA */}
+      <section className="relative py-10 md:py-20 px-4 bg-black/30">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-xl md:text-4xl lg:text-5xl font-bold text-center mb-8 md:mb-16 px-2">
+            Quem Está Por Trás do Projeto
+          </h2>
+
+          <div className="flex flex-col md:flex-row items-center gap-6 md:gap-12">
+            <div className="flex-shrink-0">
+              <div className="w-32 md:w-48 h-32 md:h-48 rounded-full bg-gradient-to-br from-[#00B2FF] to-[#00D4FF] p-1 shadow-[0_0_50px_rgba(0,178,255,0.6)]">
+                <div className="w-full h-full rounded-full bg-[#010314] flex items-center justify-center">
+                  <Users className="w-16 md:w-24 h-16 md:h-24 text-[#00B2FF]" />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex-1 text-center md:text-left">
+              <h3 className="text-xl md:text-3xl font-bold mb-3 md:mb-4 text-[#00B2FF]">Ana Carolina Mendes</h3>
+              <p className="text-sm md:text-xl text-gray-200 leading-relaxed mb-2 md:mb-4">
+                Pedagoga e psicopedagoga, especialista em alfabetização e tecnologia educacional.
+              </p>
+              <p className="text-xs md:text-lg text-gray-300 leading-relaxed">
+                Desenvolveu este guia para aproximar professores e pais da tecnologia, com métodos simples, didáticos e alinhados à BNCC.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO 9: OFERTA - REDESENHADA */}
+      <section id="oferta" className="relative py-10 md:py-20 px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex justify-center mb-4 md:mb-6">
+            <Badge className="bg-[#FF005C] text-white border-0 px-3 md:px-6 py-1 md:py-2 text-sm md:text-lg font-bold rounded-full shadow-[0_0_30px_rgba(255,0,92,0.8)]">
+              OFERTA DE LANÇAMENTO
+            </Badge>
+          </div>
+
+          <h2 className="text-base md:text-2xl lg:text-3xl font-bold text-center mb-6 md:mb-8 text-[#FF005C] px-4">
+            Primeiras 300 vagas com bônus e desconto especial
+          </h2>
+
+          {/* Nova Caixa de Oferta - Fundo Escuro #080F1A */}
+          <div className="relative bg-[#080F1A] rounded-2xl md:rounded-3xl p-6 md:p-10 border-2 border-[#00B2FF]/40 shadow-[0_0_60px_rgba(0,178,255,0.4)] overflow-hidden">
+            {/* Efeitos de fundo decorativos */}
+            <div className="absolute top-0 right-0 w-48 md:w-64 h-48 md:h-64 bg-[#00B2FF]/10 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-48 md:w-64 h-48 md:h-64 bg-[#00B2FF]/10 rounded-full blur-3xl"></div>
+            
+            <div className="relative z-10">
+              {/* Preço Antigo e Novo */}
+              <div className="text-center mb-6 md:mb-10">
+                <p className="text-sm md:text-xl text-gray-400 mb-2">De <span className="line-through">R$ 197,00</span></p>
+                <p className="text-base md:text-2xl text-gray-300 mb-3 md:mb-4">Por apenas</p>
+                
+                {/* Preço Principal com Brilho Branco */}
+                <div className="relative inline-block mb-3 md:mb-4">
+                  <div className="text-4xl md:text-7xl font-black text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.8)]">
+                    R$ 29,90
+                  </div>
+                  {/* Brilho externo branco adicional */}
+                  <div className="absolute inset-0 blur-2xl opacity-40 bg-white"></div>
+                </div>
+                
+                <p className="text-sm md:text-xl text-gray-300">ou 5x de R$ 6,45</p>
+              </div>
+
+              {/* Você Recebe */}
+              <div className="mb-6 md:mb-10">
+                <h3 className="text-xl md:text-3xl font-bold text-center text-white mb-4 md:mb-8">Você Recebe:</h3>
+                
+                {/* Lista em duas colunas */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
+                  {ofertaBeneficios.map((item, index) => (
+                    <div key={index} className="flex items-center gap-2 md:gap-3">
+                      <div className="flex-shrink-0 w-5 md:w-6 h-5 md:h-6 rounded-full bg-[#00B2FF]/20 flex items-center justify-center">
+                        <CheckCircle2 className="w-3 md:w-4 h-3 md:h-4 text-[#00B2FF]" />
+                      </div>
+                      <span className="text-xs md:text-base text-white font-medium">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Botão CTA Grande com Gradiente Ciano */}
+              <Button className="w-full relative bg-gradient-to-r from-[#00B2FF] via-[#00D4FF] to-[#00B2FF] hover:from-[#00D4FF] hover:via-[#00EAFF] hover:to-[#00D4FF] text-white font-black text-xs md:text-xl px-4 md:px-8 py-4 md:py-8 rounded-full border-2 border-[#00EAFF]/50 shadow-[0_0_50px_rgba(0,178,255,0.8),inset_0_2px_15px_rgba(255,255,255,0.4)] hover:shadow-[0_0_70px_rgba(0,178,255,1),inset_0_2px_20px_rgba(255,255,255,0.5)] transition-all duration-300 transform hover:scale-105 backdrop-blur-sm overflow-hidden group">
+                <div className="absolute inset-0 bg-gradient-to-b from-white/30 to-transparent opacity-60"></div>
+                <span className="relative z-10 flex items-center justify-center">
+                  SIM! QUERO APRENDER A CRIAR ATIVIDADES COM IA
+                  <ChevronRight className="ml-1 md:ml-2 w-4 md:w-6 h-4 md:h-6 group-hover:translate-x-2 transition-transform" />
+                </span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO 10: GARANTIA */}
+      <section className="relative py-10 md:py-20 px-4 bg-black/30">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="flex justify-center mb-6 md:mb-8">
+            <div className="w-20 md:w-32 h-20 md:h-32 rounded-full bg-[#00B2FF]/20 flex items-center justify-center shadow-[0_0_50px_rgba(0,178,255,0.6)]">
+              <ShieldCheck className="w-12 md:w-20 h-12 md:h-20 text-[#00B2FF]" />
+            </div>
+          </div>
+
+          <h2 className="text-xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 px-2">
+            Garantia de{' '}
+            <span className="text-[#00B2FF]">7 Dias</span>
+          </h2>
+          
+          <p className="text-base md:text-2xl text-gray-200 mb-3 md:mb-4 px-4">
+            Testou e não gostou? Devolvo 100% do valor.
+          </p>
+          <p className="text-sm md:text-xl text-gray-300 px-4">
+            Sem perguntas, sem burocracia.
+          </p>
+        </div>
+      </section>
+
+      {/* SEÇÃO 11: FAQ */}
+      <section id="faq" className="relative py-10 md:py-20 px-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-xl md:text-4xl lg:text-5xl font-bold text-center mb-8 md:mb-16 px-2">
+            Perguntas Frequentes
+          </h2>
+
+          <div className="space-y-3 md:space-y-4">
+            {faqItems.map((item, index) => (
+              <div key={index} className="border border-[#00B2FF]/30 rounded-xl md:rounded-2xl overflow-hidden hover:border-[#00B2FF]/60 transition-all duration-300">
+                <button
+                  onClick={() => toggleFaq(index)}
+                  className="w-full p-4 md:p-6 flex items-center justify-between text-left hover:bg-[#00B2FF]/5 transition-colors"
+                >
+                  <span className="text-sm md:text-xl font-semibold text-white pr-4">{item.question}</span>
+                  <ChevronDown 
+                    className={`w-5 md:w-6 h-5 md:h-6 text-[#00B2FF] flex-shrink-0 transition-transform duration-300 ${
+                      expandedFaq === index ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {expandedFaq === index && (
+                  <div className="px-4 md:px-6 pb-4 md:pb-6 text-xs md:text-lg text-gray-300 animate-in slide-in-from-top">
+                    {item.answer}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO 12: CTA FINAL */}
+      <section className="relative py-10 md:py-20 px-4 bg-gradient-to-b from-black/30 to-[#00B2FF]/10">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8 leading-tight px-2">
+            Aprenda a Criar Atividades com IA e{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B2FF] to-[#00D4FF]">
+              Economize Horas de Trabalho
+            </span>
+          </h2>
+
+          <div className="mb-6 md:mb-8">
+            <div className="flex items-baseline justify-center gap-2 mb-2">
+              <span className="text-3xl md:text-5xl font-black text-[#00B2FF] drop-shadow-[0_0_20px_rgba(0,178,255,0.8)]">R$ 29,90</span>
+              <span className="text-base md:text-xl text-gray-300">à vista</span>
+            </div>
+            <p className="text-sm md:text-lg text-gray-300">ou 5x de R$ 6,45</p>
+          </div>
+
+          <div className="px-4">
+            <Button className="w-full md:w-auto relative bg-gradient-to-r from-[#00B2FF] via-[#00D4FF] to-[#00B2FF] hover:from-[#00D4FF] hover:via-[#00EAFF] hover:to-[#00D4FF] text-white font-black text-xs md:text-xl px-6 md:px-12 py-4 md:py-8 rounded-full border-2 border-[#00EAFF]/50 shadow-[0_0_50px_rgba(0,178,255,0.8),inset_0_2px_15px_rgba(255,255,255,0.4)] hover:shadow-[0_0_70px_rgba(0,178,255,1),inset_0_2px_20px_rgba(255,255,255,0.5)] transition-all duration-300 transform hover:scale-105 backdrop-blur-sm overflow-hidden group mb-6 md:mb-8">
+              <div className="absolute inset-0 bg-gradient-to-b from-white/30 to-transparent opacity-60"></div>
+              <span className="relative z-10 flex items-center justify-center">
+                GARANTIR MEU ACESSO AGORA
+                <ChevronRight className="ml-1 md:ml-2 w-4 md:w-6 h-4 md:h-6 group-hover:translate-x-2 transition-transform" />
+              </span>
+            </Button>
+          </div>
+
+          <div className="bg-[#FF005C]/20 border border-[#FF005C]/50 rounded-xl md:rounded-2xl p-4 md:p-6 max-w-2xl mx-auto">
+            <p className="text-xs md:text-lg text-gray-200">
+              <span className="font-bold text-[#FF005C]">P.S.:</span> Lançamento com bônus limitados. 
+              Após 300 unidades, o preço volta a R$ 197,00.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative py-6 md:py-8 px-4 border-t border-[#00B2FF]/20">
+        <div className="max-w-6xl mx-auto text-center text-gray-400 text-xs md:text-sm">
+          <p>© 2025 Guia Completo de Criação de Atividades com IA. Todos os direitos reservados.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
